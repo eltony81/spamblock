@@ -57,6 +57,28 @@ crystal build src/spamblock.cr -o bin/spamblock
 ./bin/spamblock scan --report scan.md              # also write a Markdown report to disk
 ```
 
+### Commands
+
+| Command | Effect |
+| --- | --- |
+| `scan`  | Scan followers against the criteria and print/report matches. Read-only — safe to run any time. |
+| `block` | Same scan, then blocks every match via `gh api -X PUT user/blocks/<login>`. |
+
+### Options
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `--config PATH` | bundled `src/spamblock/patterns.yml` | Use a different criteria file (e.g. to keep personal patterns out of this repo). |
+| `--user LOGIN` | the authenticated `gh` user | Whose followers to scan. Preview-only: `block` still only ever blocks on **your own** account's list, regardless of this flag — you can only manage your own blocks. |
+| `--report PATH` | none (stdout only) | Also write a Markdown report to `PATH` with the scanned user, the criteria used, and every flagged login with its reasons (plus block status, once `block` has actually run). |
+| `-h`, `--help` | — | Print usage and exit. |
+
+Combine freely, e.g.:
+
+```sh
+./bin/spamblock block --user someone --config my-patterns.yml --report block.md
+```
+
 `scan` is always safe to run — it only reads. `block` calls `gh api -X PUT
 user/blocks/<login>` for every match, which affects **your own** account's
 block list regardless of `--user` (you can only manage your own blocks).
