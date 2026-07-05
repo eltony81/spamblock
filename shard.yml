@@ -1,0 +1,14 @@
+name: spamblock
+version: 0.1.0
+description: Scans your GitHub followers against configurable criteria (bio patterns) and blocks matches — cleans up follow-for-follow/star-farming spam accounts.
+
+authors:
+  - eltony81 <antonio.difluri@gmail.com>
+
+crystal: ">= 1.20.2"
+
+license: MIT
+
+targets:
+  spamblock:
+    main: src/spamblock.cr

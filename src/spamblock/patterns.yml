@@ -1,0 +1,13 @@
+# Default criteria for spamblock. Case-insensitive substring match against
+# each follower's public bio. Add a line per new pattern you spot — no
+# code changes needed. Override with --config to use a different file
+# (e.g. to add your own patterns without editing this one).
+bio_patterns:
+  - "give me stars"
+  - "follow main"
+
+# Flags a follower if they have at least one non-fork repo and every one
+# of them has fewer than this many bytes of recognized source code (via
+# GitHub's languages API — a proxy for "about this many lines", not an
+# exact count). Set to 0 to disable this check entirely.
+min_repo_bytes: 500
